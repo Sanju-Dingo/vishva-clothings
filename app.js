@@ -86,7 +86,7 @@ const products = [
 let cart = JSON.parse(localStorage.getItem('fortumars_cart')) || [];
 let activeFilter = 'all';
 let searchQuery = '';
-const WHATSAPP_PHONE = '918438885714'; // Business WhatsApp order line
+const WHATSAPP_PHONE = '918610162682'; // Business WhatsApp order line
 
 // --- DOM ELEMENTS ---
 const productGrid = document.getElementById('product-grid');
@@ -161,7 +161,7 @@ document.addEventListener('click', (e) => {
   if (trigger) {
     e.preventDefault();
     const target = trigger.getAttribute('data-target') || 'shop';
-    
+
     // If it's a category selection from Home
     const category = trigger.getAttribute('data-category');
     if (category) {
@@ -175,7 +175,7 @@ document.addEventListener('click', (e) => {
         }
       });
     }
-    
+
     window.location.hash = target;
     navigateToSection(target);
     renderProducts();
@@ -196,13 +196,13 @@ menuToggle.addEventListener('click', () => {
 function renderProducts() {
   if (!productGrid) return;
   productGrid.innerHTML = '';
-  
+
   // Filter products
   const filtered = products.filter(product => {
     const matchesCategory = activeFilter === 'all' || product.category === activeFilter;
-    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          product.category.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
